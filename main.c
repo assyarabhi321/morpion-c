@@ -4,6 +4,13 @@
 #include <string.h>
 #include "regles.h"
 #include "ia.h"
+// Couleurs du terminal
+#define ROSE "\033[95m"
+#define VIOLET "\033[94m"
+#define VERT "\033[92m"
+#define JAUNE "\033[93m"
+#define ROUGE "\033[91m"
+#define RESET "\033[0m"
 
 // Lecture et verification d'un entier
 int lireEntier(int *nombre) {
@@ -39,24 +46,30 @@ int main() {
             }
         }
 
+
         // Menu principal
-        printf("============================\n");
-        printf("          MORPION\n");
-        printf("============================\n");
+        printf(VERT "\n+======================================+\n" RESET);
+        printf(ROSE "          M O R P I O N\n" RESET);
+        printf(VIOLET "          * ARCADE EDITION *\n" RESET);
+        printf(VERT "+======================================+\n\n" RESET);
 
-        printf("1. Joueur contre joueur\n");
-        printf("2. Joueur contre ordinateur V1\n");
-        printf("3. Joueur contre ordinateur V2\n");
-        printf("4. Quitter\n");
+        printf(VERT   "  [1] Joueur contre joueur\n" RESET);
+        printf(VIOLET "  [2] Joueur contre ordinateur V1\n" RESET);
+        printf(ROSE   "  [3] Joueur contre ordinateur V2\n" RESET);
+        printf(JAUNE  "  [4] Quitter\n" RESET);
 
-        printf("Votre choix : ");
+        printf(VERT "\n+======================================+\n" RESET);
+        printf(ROSE "           Assya & Grace\n" RESET);
+        printf(VERT "+======================================+\n" RESET);
+
+        printf("\nVotre choix : ");
 
         if (!lireEntier(&choix)) {
             if (feof(stdin)) {
                 return 0;
             }
 
-            printf("Saisie invalide ! Reessayez.\n");
+            printf(ROUGE "Saisie invalide ! Reessayez.\n" RESET);
             continue;
         }
 
@@ -108,17 +121,25 @@ int main() {
                 printf("%d   ", i + 1);
 
                 for (int j = 0; j < 3; j++) {
-                    printf("%c", grille[i][j]);
+                    if (grille[i][j] == 'X') {
+                        printf(VIOLET "%c" RESET, grille[i][j]);
+                    }
+                    else if (grille[i][j] == 'O') {
+                        printf(ROSE "%c" RESET, grille[i][j]);
+                    }
+                    else {
+                        printf("%c", grille[i][j]);
+                    }
 
                     if (j < 2) {
-                        printf(" | ");
+                        printf(VERT " | " RESET);
                     }
                 }
 
                 printf("\n");
 
                 if (i < 2) {
-                    printf("   ---+---+---\n");
+                    printf(VERT "   ---+---+---\n" RESET);
                 }
             }
 
@@ -152,7 +173,7 @@ int main() {
                             if (feof(stdin)) {
                                 return 0;
                             }
-                            printf("Saisie invalide !\n");
+                            printf(ROUGE "Saisie invalide !\n" RESET);
                             continue;
                         }
 
@@ -162,19 +183,19 @@ int main() {
                             if (feof(stdin)) {
                                 return 0;
                             }
-                            printf("Saisie invalide !\n");
+                            printf(ROUGE "Saisie invalide !\n" RESET);
                             continue;
                         }
 
                         if (ligne < 1 || ligne > 3 ||
                             colonne < 1 || colonne > 3) {
 
-                            printf("Coordonnees invalides !\n");
+                            printf(ROUGE "Coordonnees invalides !\n" RESET);
                             continue;
                             }
 
                         if (grille[ligne - 1][colonne - 1] != ' ') {
-                            printf("Cette case est deja occupee !\n");
+                            printf(ROUGE "Cette case est deja occupee !\n" RESET);
                             continue;
                         }
 
@@ -197,17 +218,25 @@ int main() {
                     printf("%d   ", i + 1);
 
                     for (int j = 0; j < 3; j++) {
-                        printf("%c", grille[i][j]);
+                        if (grille[i][j] == 'X') {
+                            printf(VIOLET "%c" RESET, grille[i][j]);
+                        }
+                        else if (grille[i][j] == 'O') {
+                            printf(ROSE "%c" RESET, grille[i][j]);
+                        }
+                        else {
+                            printf("%c", grille[i][j]);
+                        }
 
                         if (j < 2) {
-                            printf(" | ");
+                            printf(VERT " | " RESET);
                         }
                     }
 
                     printf("\n");
 
                     if (i < 2) {
-                        printf("   ---+---+---\n");
+                        printf(VERT "   ---+---+---\n" RESET);
                     }
                 }
 
@@ -215,20 +244,20 @@ int main() {
                 if (joueurActuel == 1 &&
                     verifierVictoire(grille, symbole1)) {
 
-                    printf("\n%s a gagne la partie !\n", joueur1);
+                    printf(VERT "\n*** %s a gagne la partie ! ***\n" RESET, joueur1);
                     break;
                     }
 
                 if (joueurActuel == 2 &&
                     verifierVictoire(grille, symbole2)) {
 
-                    printf("\n%s a gagne la partie !\n", joueur2);
+                    printf(VERT "\n*** %s a gagne la partie ! ***\n" RESET, joueur2);
                     break;
                     }
 
                 // Verification du match nul
                 if (verifierMatchNul(grille)) {
-                    printf("\nMatch nul !\n");
+                    printf(JAUNE "\n*** Match nul ! ***\n" RESET);
                     break;
                 }
 
@@ -247,7 +276,7 @@ int main() {
             break;
         }
         else {
-            printf("Choix invalide !\n");
+            printf(ROUGE "Choix invalide !\n" RESET);
         }
     }
     return 0;

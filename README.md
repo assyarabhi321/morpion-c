@@ -53,6 +53,28 @@ Si la grille est pleine sans gagnant, la partie se termine par un match nul.
 3. Compiler et exécuter le programme.
 4. Sélectionner un mode de jeu dans le menu.
 
+
+## Fonctionnalite bonus : interface arcade
+
+Nous avons personnalise l'interface du morpion avec des couleurs ANSI pour rendre le jeu plus agreable et plus lisible.
+
+- Menu principal multicolore.
+- Symboles X en bleu et O en rose.
+- Separateurs de la grille en vert.
+- Messages de victoire en vert.
+- Messages d'erreur en rouge.
+- Message de match nul en jaune.
+
+### Activation des couleurs dans CLion
+
+1. Ouvrir Edit Configurations.
+2. Cocher "Emulate terminal in the output console".
+3. Cliquer sur Apply puis OK.
+4. Lancer le programme.
+
+Cette amelioration ne modifie ni les regles du jeu ni les algorithmes des deux bots.
+
+
 ## Tests réalisés
 
 - Victoire verticale.
